@@ -1,0 +1,144 @@
+## SUR LINUX
+
+-!! À noter  
+Sur notre système (Ubuntu 24.04.2), le package du solveur SAT doit être accédé  
+via un environnement virtuel Python (plus de détails dans LISEZMOI.txt).  
+
+Le programme principal, qui fournit le terminal comme interface homme-machine, s'appelle "main.py".  
+Pour l'exécuter, il suffit de taper dans le terminal :  
+`python3 main.py -h` ou `python3 main.py --help`, ce qui affichera les options suivantes :
+
+Options :
+-f --fichier [nom_fichier]  
+  Lire une solution depuis un fichier.
+-c --creer-dimacs [taille_tab]  
+  Créer un fichier DIMACS, nécessite également la taille de la table (optionnel).
+-i --input  
+  Lire une solution depuis le clavier.
+
+Ce menu peut également être accessible en exécutant simplement `python3 main.py` sans aucun drapeau.
+
+
+
+### Exemples avec les différentes options
+
+#### -c --creer-dimacs [taille_tab]
+
+C'est l'option de base du programme, ce qui signifie que si l'on exécute `python3 main.py`, cette option sera activée.
+
+L'argument [taille_tab] est optionnel. Si celui-ci est omis, le programme demandera à l'utilisateur de spécifier la taille de la table.  
+Voici un exemple :
+
+
+python3 main.py --creer-dimacs
+Entrez une taille de table pour la table Takuzu de taille n * n 
+(la valeur n doit être paire et plus grande que 4) 4
+Fichier DIMACS généré et écrit sur regle1.dimacs.
+Fichier DIMACS généré et écrit sur regle2.dimacs.
+Fichier DIMACS généré et écrit sur regle3.dimacs.
+
+L'ensemble de clauses est satisfaisable
+
+Un modèle proposé :
+[v_2 = True,
+ v_6 = False,
+ v_15 = False,
+ v_16 = False,
+ v_7 = True,
+ v_10 = False,
+ v_11 = True,
+ v_9 = True,
+ v_13 = True,
+ v_4 = True,
+ v_12 = False,
+ v_1 = False,
+ v_3 = False,
+ v_5 = False,
+ v_8 = True,
+ v_14 = True]
+
+
+
+
+#### -f --fichier [nom_fichier]
+
+Les fichiers acceptés doivent contenir des nombres disposés sous forme de grille (chaque ligne et chaque colonne contiennent le même nombre d'éléments).  
+Les nombres doivent être séparés par un espace et chaque ligne doit se terminer par un saut de ligne (excepté la dernière ligne où cela est optionnel).
+
+Exemple de fichier de test :
+
+
+1 0 0 0 1 0 
+0 1 1 1 0 1 
+1 0 1 0 1 0 
+0 1 1 0 1 1 
+0 1 0 1 0 1 
+1 1 0 1 1 1
+
+
+Exécution du programme avec ce fichier de test :
+
+
+python3 main.py --fichier Tests/Test4_incorrecte_6x6.txt 
+Fichier DIMACS généré et écrit sur regle1.dimacs.
+Fichier DIMACS généré et écrit sur regle2.dimacs.
+Fichier DIMACS généré et écrit sur regle3.dimacs.
+------------------------------------------
+Fichier: regle1.dimacs
+Résultat: UNSAT
+Conclusion: Solution donnée est incorrecte
+------------------------------------------
+------------------------------------------
+Fichier: regle2.dimacs
+Résultat: UNSAT
+Conclusion: Solution donnée est incorrecte
+------------------------------------------
+------------------------------------------
+Fichier: regle3.dimacs
+Résultat: UNSAT
+Conclusion: Solution donnée est incorrecte
+------------------------------------------
+CONTRAINTE 1 non satisfaite, veuillez réessayer.
+CONTRAINTE 2 non satisfaite, veuillez réessayer.
+CONTRAINTE 3 non satisfaite, veuillez réessayer.
+
+
+#### -i --input
+
+Cette option permet à l'utilisateur d'entrer une solution directement dans le terminal. Après validation, le programme vérifie si elle est correcte ou non.  
+Le format attendu est identique à celui des fichiers de test (voir la section -f --fichier).
+
+Exemple d'exécution :
+
+
+python3 main.py --input 
+1 1 1 1
+1 1 1 1
+1 1 1 1
+1 1 1 1
+Fichier DIMACS généré et écrit sur regle1.dimacs.
+Fichier DIMACS généré et écrit sur regle2.dimacs.
+Fichier DIMACS généré et écrit sur regle3.dimacs.
+------------------------------------------
+Fichier: regle1.dimacs
+Résultat: UNSAT
+Conclusion: Solution donnée est incorrecte
+------------------------------------------
+------------------------------------------
+Fichier: regle2.dimacs
+Résultat: UNSAT
+Conclusion: Solution donnée est incorrecte
+------------------------------------------
+------------------------------------------
+Fichier: regle3.dimacs
+Résultat: UNSAT
+Conclusion: Solution donnée est incorrecte
+------------------------------------------
+CONTRAINTE 1 non satisfaite, veuillez réessayer.
+CONTRAINTE 2 non satisfaite, veuillez réessayer.
+CONTRAINTE 3 non satisfaite, veuillez réessayer.
+
+
+
+Une interface graphique est également fournie.  
+Pour y accéder, exécutez "python3 jouer_takuzu.py"
